@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   // เปลี่ยนเลขนี้ทุกครั้งที่อัปเดตไฟล์ เพื่อให้มือถือโหลดไฟล์ใหม่ (ไม่ใช้ไฟล์เก่าที่จำไว้)
-  const APP_VERSION = '20261113d';
+  const APP_VERSION = '20261202a';
   const CFG = Object.assign({ FIREBASE: null, ORG_NAME: 'หน่วยงาน', APP_TITLE: 'ระบบงานบุคลากร', LOGO: 'logo.png', CREDIT: '' }, window.APP_CONFIG || {});
   const loginLogo = () => CFG.LOGO ? `<img class="login-logo" src="${esc(CFG.LOGO)}" alt="โลโก้ ${esc(CFG.ORG_NAME)}" onerror="this.remove()">` : '';
   const loginCredit = () => CFG.CREDIT ? `<p class="login-credit">${esc(CFG.CREDIT)}</p>` : '';
@@ -346,12 +346,22 @@
   });
 
   /* ---------------- auth ---------------- */
+  // ส่วนหัวหน้าเข้าสู่ระบบ: พื้นไล่สีน้ำเงิน ลายคลื่น และไอคอน (สีตามธีมเดิม: น้ำเงิน + ทอง)
+  const loginHead = (eyebrow, title) => `<div class="login-head">
+      <svg class="lh-waves" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true">
+        <path class="w1" d="M0 40 C 80 0, 160 90, 260 50 S 380 10, 400 30 L400 0 L0 0 Z"/>
+        <path class="w2" d="M0 120 C 90 70, 170 170, 280 120 S 380 80, 400 105 L400 0 L0 0 Z"/>
+        <path class="w3" d="M0 175 C 110 130, 200 215, 300 170 S 390 150, 400 160"/>
+        <circle class="w4" cx="345" cy="60" r="38"/><circle class="w4" cx="40" cy="185" r="22"/>
+      </svg>
+      <div class="lh-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.8 13.6c2.4-.3 4.3 1.2 4.8 4.4"/></svg></div>
+      <div class="eyebrow">${esc(eyebrow)}</div><h1>${esc(title)}</h1></div>`;
   function renderLogin(msg) {
     document.title = `${CFG.APP_TITLE} | ${CFG.ORG_NAME}`;
     app.innerHTML = `${DEMO ? demoBar() : ''}
     <div class="login-wrap"><div class="login-stack">${loginLogo()}<form class="login-card" id="login-form" autocomplete="on">
-      <div class="login-head"><div class="eyebrow">${esc(CFG.ORG_NAME)}</div><h1>${esc(CFG.APP_TITLE)}</h1></div>
-      <div class="login-body">
+      ${loginHead(CFG.ORG_NAME, CFG.APP_TITLE)}
+      <div class="login-body"><h2 class="login-title">เข้าสู่ระบบ</h2>
         <label class="field"><span>ชื่อผู้ใช้ (ชื่อจริง ไม่ต้องมีคำนำหน้าและนามสกุล)</span>
           <input type="text" id="lg-user" name="username" required autocomplete="username" placeholder="เช่น สมชาย"></label>
         <label class="field"><span>รหัสผ่าน</span>
@@ -392,8 +402,8 @@
   function renderSetup() {
     document.title = `ติดตั้งระบบ | ${CFG.APP_TITLE}`;
     app.innerHTML = `<div class="login-wrap"><div class="login-stack">${loginLogo()}<form class="login-card" id="setup-form">
-      <div class="login-head"><div class="eyebrow">${esc(CFG.ORG_NAME)} · ติดตั้งครั้งแรก</div><h1>สร้างบัญชีผู้ดูแลระบบ</h1></div>
-      <div class="login-body">
+      ${loginHead(CFG.ORG_NAME + ' · ติดตั้งครั้งแรก', CFG.APP_TITLE)}
+      <div class="login-body"><h2 class="login-title">สร้างบัญชีผู้ดูแลระบบ</h2>
         <div class="hint">ทำครั้งเดียวหลังเชื่อมต่อ Firebase เสร็จ บัญชีนี้ใช้ชื่อผู้ใช้ <b>admin</b> และใช้อีเมลนี้สำหรับรีเซ็ตรหัสผ่าน</div>
         <label class="field"><span>อีเมลของผู้ดูแลระบบ</span><input type="email" id="su-email" required autocomplete="email"></label>
         <label class="field"><span>รหัสผ่าน (อย่างน้อย 6 ตัวอักษร)</span><input type="password" id="su-pass" required minlength="6" autocomplete="new-password"></label>

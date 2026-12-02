@@ -331,3 +331,34 @@ body { overflow-x: clip; }
 .stats > .stat:nth-child(4n+4) { background: linear-gradient(135deg, var(--st4a), var(--st4b)); }
 .stat .k { color: color-mix(in srgb, var(--fg) 70%, var(--ink)); }
 .stat.click:hover { box-shadow: 0 6px 16px rgba(30, 80, 160, .16); }
+
+/* ---------- หน้าเข้าสู่ระบบ: การ์ดหัวคลื่น ช่องกรอกแบบแคปซูล ---------- */
+.login-wrap { background:
+  radial-gradient(900px 420px at 50% -120px, color-mix(in srgb, var(--ink) 16%, transparent), transparent 70%),
+  radial-gradient(500px 300px at 100% 100%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%); }
+.login-card { border: 0; border-radius: 26px; box-shadow: 0 18px 45px rgba(16, 38, 74, .18), 0 2px 6px rgba(16, 38, 74, .08); }
+.login-head { text-align: center; padding: 1.9rem 1.5rem 3.2rem; overflow: hidden; isolation: isolate;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--ink) 78%, #4f8fdc) 0%, var(--ink) 55%, color-mix(in srgb, var(--ink) 85%, #000) 100%); }
+.login-head::after { display: none; }
+.login-head .lh-waves { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.lh-waves .w1 { fill: rgba(255, 255, 255, .10); }
+.lh-waves .w2 { fill: rgba(255, 255, 255, .07); }
+.lh-waves .w3 { fill: none; stroke: var(--accent); stroke-width: 3; opacity: .85; }
+.lh-waves .w4 { fill: rgba(255, 255, 255, .06); }
+.lh-icon { width: 3.6rem; height: 3.6rem; margin: 0 auto .7rem; border-radius: 18px; display: grid; place-items: center;
+  background: rgba(255, 255, 255, .16); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); }
+.lh-icon svg { width: 2rem; height: 2rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.login-head .eyebrow { opacity: .9; }
+.login-head h1 { margin: .15rem 0 0; font-size: 1.55rem; }
+.login-body { position: relative; margin-top: -1.9rem; background: var(--surface); border-radius: 26px 26px 0 0; padding: 1.4rem 1.6rem 1.7rem; }
+.login-title { margin: 0 0 .2rem; text-align: center; font-size: 1.6rem; font-weight: 700; color: var(--ink); }
+.login-body .field > span:first-child { text-align: center; font-size: .9rem; }
+.login-body input[type=text], .login-body input[type=password], .login-body input[type=email] {
+  border-radius: 999px; border: 1.5px solid transparent; background: color-mix(in srgb, var(--ink) 8%, var(--surface)); padding: .75rem 1.1rem; text-align: center; }
+.login-body input:focus { background: var(--surface); border-color: var(--ink); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ink) 14%, transparent); }
+.login-body .pw-eye { right: .6rem; }
+.login-body .btn.primary { border-radius: 999px; padding: .8rem 1rem; font-size: 1.05rem; letter-spacing: .02em; border: 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 80%, #4f8fdc), var(--ink)); box-shadow: 0 8px 18px color-mix(in srgb, var(--ink) 30%, transparent); }
+.login-body .btn.primary:hover { filter: brightness(1.08); }
+.login-body .hint { border-radius: 14px; }
+.login-body .pw-wrap input { padding-left: 2.9rem; padding-right: 2.9rem; }
